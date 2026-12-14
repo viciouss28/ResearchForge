@@ -3,7 +3,12 @@ from security.input_guard import check_input_safety
 from graph.workflow import research_graph
 
 
-def run_research(query: str):
+def run_research(
+    query: str,
+    session_id: int | None = None,
+    conversation_id: str | None = None,
+    conversation_history: list[dict] | None = None,
+):
 
     initial_state = {
         "query": query,
@@ -17,7 +22,11 @@ def run_research(query: str):
         "validation_passed": False,
         "validation_issues": [],
         "status": "pending",
-        "errors": []
+        "errors": [],
+        "session_id": session_id,
+        "retrieved_chunks": [],
+        "conversation_id": conversation_id,
+        "conversation_history": conversation_history or [],
     }
 
     result = research_graph.invoke(initial_state)

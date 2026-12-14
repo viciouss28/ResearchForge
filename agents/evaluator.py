@@ -6,7 +6,10 @@ from graph.state import ResearchState
 
 llm = get_agent_llm("EVALUATOR")
 
-structured_llm = llm.with_structured_output(EvaluationClass)
+structured_llm = llm.with_structured_output(
+    EvaluationClass,
+    method="json_mode"
+)
 
 
 REQUIRED_SECTIONS = [
@@ -118,6 +121,15 @@ Also provide:
 - issues: Specific weaknesses.
 - strengths: Things done well.
 - recommendation: APPROVE or REVISE.
+
+Return a valid JSON object matching this exact schema.
+Use the exact field names. Do not rename, abbreviate, or omit any fields.
+The required field names are:
+topic_relevance, research_coverage, source_quality,
+evidence_quality, technical_depth, issues, strengths,
+recommendation.
+
+Do not return Markdown or code fences.
 
 RULES:
 - Recommend REVISE if any major dimension is FAIL.

@@ -50,7 +50,13 @@ def initialize_research(state: ResearchState):
 
         # Execution
         "errors": [],
-        "status": "running"
+        "status": "running",
+
+        "retrieved_chunks": [],
+        "session_id": state.get("session_id"),
+
+        "conversation_id": state.get("conversation_id"),
+        "conversation_history": state.get("conversation_history", []),
     }
 
 

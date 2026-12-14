@@ -19,3 +19,12 @@ dist/
 build/
 
 experiments/
+
+
+test_embeddings.py
+test_openai_direct.py
+test_repository.py
+test_writer.py
+test_chunking.py
+test_vector_search.py
+check_openai.py

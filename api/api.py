@@ -1,10 +1,17 @@
+
 import logging
+from uuid import uuid4
 
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 from run_research import run_research
 from security.input_guard import check_input_safety
+
+from database.redis_client import (
+    get_conversation_history,
+    save_conversation_turn,
+)
 
 
 logging.basicConfig(level=logging.INFO)
@@ -18,10 +25,17 @@ app = FastAPI(
 
 
 class ResearchRequest(BaseModel):
+
     query: str = Field(
         min_length=5,
         max_length=2000,
         description="Research topic"
+    )
+
+    conversation_id: str | None = Field(
+        default=None,
+        max_length=100,
+        description="Existing conversation ID for short-term memory"
     )
 
 
@@ -39,6 +53,10 @@ def research_endpoint(request: ResearchRequest):
 
     query = request.query
 
+    conversation_id = (
+        request.conversation_id or str(uuid4())
+    )
+
     # Input security check
     safety_result = check_input_safety(query)
 
@@ -52,27 +70,86 @@ def research_endpoint(request: ResearchRequest):
                 "ResearchForge refused this request because "
                 "it violates the input safety policy."
             ),
-            "sources": 0
+            "sources": 0,
+            "conversation_id": conversation_id,
         }
 
     try:
 
         logger.info("Research request received.")
 
-        result = run_research(query)
+        # Retrieve recent conversation memory.
+        try:
+            conversation_history = get_conversation_history(
+                conversation_id
+            )
+
+            logger.info(
+                "Retrieved %d conversation messages.",
+                len(conversation_history)
+            )
+
+        except Exception:
+            logger.exception(
+                "Redis memory retrieval failed. "
+                "Continuing without short-term memory."
+            )
+            conversation_history = []
+
+        # Execute research workflow.
+        result = run_research(
+            query=query,
+            conversation_id=conversation_id,
+            conversation_history=conversation_history,
+        )
+
+        report = result.get("report", "")
+
+        # Extract a compact context from the report.
+        executive_summary = report.split(
+            "## Introduction"
+        )[0].strip()
+
+        if not executive_summary:
+            executive_summary = report[:3000]
+
+        assistant_context = (
+            f"Previous research topic: {query}\n"
+            f"Research decision: {result.get('decision', 'unknown')}\n"
+            f"Research result:\n{executive_summary[:3000]}"
+        )
+
+        # Save the completed conversation turn.
+        try:
+            save_conversation_turn(
+                conversation_id=conversation_id,
+                user_message=query,
+                assistant_message=assistant_context,
+            )
+
+            logger.info("Conversation memory saved to Redis.")
+
+        except Exception:
+            logger.exception(
+                "Redis memory storage failed."
+            )
 
         return {
-            "query" : query,
+            "query": query,
+            "conversation_id": conversation_id,
             "status": result.get("status", "unknown"),
             "decision": result.get("decision", "unknown"),
-            "report": result.get("report", ""),
+            "report": report,
             "sources": len(result.get("sources", [])),
             "iteration": result.get("iteration", 1),
             "max_iterations": result.get("max_iterations", 3),
-            "validation_passed": result.get("validation_passed", False),
-            "validation_issues": result.get("validation_issues", [])
+            "validation_passed": result.get(
+                "validation_passed", False
+            ),
+            "validation_issues": result.get(
+                "validation_issues", []
+            ),
         }
-
 
     except Exception:
 
@@ -82,5 +159,6 @@ def research_endpoint(request: ResearchRequest):
             "status": "error",
             "decision": "ERROR",
             "report": "The research workflow could not complete.",
-            "sources": 0
+            "sources": 0,
+            "conversation_id": conversation_id,
         }

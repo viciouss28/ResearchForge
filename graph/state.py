@@ -43,3 +43,13 @@ class ResearchState(TypedDict, total=False):
     # Execution status
     status: str
     errors: list[str]
+
+    # Database
+    session_id: int
+
+    # Semantic retrieval
+    retrieved_chunks: list[dict]
+
+    # Redis short-term conversational memory
+    conversation_id: str
+    conversation_history: list[dict]
