@@ -1,4 +1,5 @@
 import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import type { ResearchResponse } from '../types'
 
 interface ReportViewProps {
@@ -43,8 +44,9 @@ export default function ReportView({ result }: ReportViewProps) {
         <div className="border-b border-outline pb-gutter-sm">
           <h2 className="font-headline text-headline-md text-on-surface">Research Report</h2>
         </div>
-        <div className="flex flex-col gap-gutter-md break-words font-body text-body-md text-on-surface-variant [&_a]:text-primary [&_a]:underline [&_h1]:font-headline [&_h1]:text-headline-lg [&_h1]:text-on-surface [&_h2]:font-headline [&_h2]:text-headline-md [&_h2]:text-on-surface [&_h3]:font-headline [&_h3]:text-title-md [&_h3]:text-on-surface [&_li]:ml-gutter-lg [&_ol]:list-decimal [&_p]:text-pretty [&_pre]:overflow-x-auto [&_pre]:rounded-sm [&_pre]:bg-surface [&_pre]:p-gutter-md [&_strong]:text-on-surface [&_ul]:list-disc">
+        <div className="flex flex-col gap-gutter-md break-words font-body text-body-md text-on-surface-variant [&_a]:break-words [&_a]:text-primary [&_a]:no-underline [&_a:hover]:underline [&_h1]:font-headline [&_h1]:text-headline-lg [&_h1]:text-on-surface [&_h2]:font-headline [&_h2]:text-headline-md [&_h2]:text-on-surface [&_h3]:font-headline [&_h3]:text-title-md [&_h3]:text-on-surface [&_li]:ml-gutter-lg [&_ol]:list-decimal [&_p]:text-pretty [&_pre]:overflow-x-auto [&_pre]:rounded-sm [&_pre]:bg-surface [&_pre]:p-gutter-md [&_strong]:text-on-surface [&_ul]:list-disc">
           <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
             components={{
               a: ({ href, children }) => (
                 <a href={href} target="_blank" rel="noopener noreferrer">
