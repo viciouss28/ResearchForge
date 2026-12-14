@@ -59,7 +59,8 @@ function ResearchChatSession({ conversationId }: ResearchChatSessionProps) {
         )}
       </header>
 
-      <main className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col gap-gutter-xl overflow-y-auto overscroll-contain px-gutter-lg py-gutter-xl">
+      <main className="flex min-h-0 w-full flex-1 overflow-y-auto overscroll-contain">
+        <div className="mx-auto flex w-full max-w-3xl flex-col gap-gutter-xl px-gutter-lg py-gutter-xl">
         {turns.length === 0 ? (
           <p className="font-body text-body-md text-on-surface-variant">
             This conversation is not loaded. Ask a follow-up question to continue with its saved memory.
@@ -89,6 +90,7 @@ function ResearchChatSession({ conversationId }: ResearchChatSessionProps) {
             {error}
           </p>
         )}
+        </div>
       </main>
 
       <footer className="shrink-0 border-t border-outline bg-surface px-gutter-lg py-gutter-md">
