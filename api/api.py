@@ -1,8 +1,10 @@
 
 import logging
+import os
 from uuid import uuid4
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from run_research import run_research
@@ -10,6 +12,7 @@ from security.input_guard import check_input_safety
 
 from database.redis_client import (
     get_conversation_history,
+    redis_client,
     save_conversation_turn,
 )
 
@@ -21,6 +24,20 @@ app = FastAPI(
     title="ResearchForge API",
     description="Multi-Agent AI Research and Security Testing System",
     version="1.0.0"
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        origin.strip()
+        for origin in os.getenv(
+            "FRONTEND_ORIGINS",
+            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174",
+        ).split(",")
+        if origin.strip()
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
 )
 
 
@@ -42,9 +59,33 @@ class ResearchRequest(BaseModel):
 @app.get("/health")
 def health_check():
 
+    redis_status = "connected"
+    try:
+        redis_client.ping()
+    except Exception:
+        logger.exception("Redis health check failed.")
+        redis_status = "disconnected"
+
+    postgres_status = "connected"
+    try:
+        from sqlalchemy import text
+
+        from database.postgres import engine
+
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+    except Exception:
+        logger.exception("PostgreSQL health check failed.")
+        postgres_status = "disconnected"
+
     return {
         "status": "online",
-        "application": "ResearchForge"
+        "application": "ResearchForge",
+        "version": app.version,
+        "connections": {
+            "redis": redis_status,
+            "postgresql": postgres_status,
+        },
     }
 
 

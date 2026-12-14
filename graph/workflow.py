@@ -22,7 +22,7 @@ def initialize_research(state: ResearchState):
 
     return {
         "iteration": 1,
-        "max_iterations": 3,
+        "max_iterations": 2,
 
         # Orchestrator
         "decision": "",

@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — ResearchForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-green': '#9CAF80',
+        'moss-green': '#628764',
+        'forest-green': '#2B5748',
+        'deep-charcoal': '#263338',
+        'warm-off-white': '#F3F2EA',
+        'muted-text': '#C1C9B9',
+        'subtle-border': '#46564F',
+        'primary': '#9CAF80',
+        'on-primary': '#263338',
+        'secondary': '#628764',
+        'on-secondary': '#151414',
+        'surface': '#263338',
+        'on-surface': '#F3F2EA',
+        'on-surface-variant': '#C1C9B9',
+        'surface-container': '#2B5748',
+        'on-surface-container': '#F3F2EA',
+        'surface-container-high': '#324147',
+        'on-surface-container-high': '#F3F2EA',
+        'outline': '#46564F',
+        'outline-variant': '#628764',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Narrow Forest Green Sidebar -->
+    <aside class="w-full lg:w-56 shrink-0 bg-surface-container border-b lg:border-b-0 lg:border-r border-outline flex flex-col justify-between lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm px-gutter-xs pt-gutter-xs">
+          <div class="w-7 h-7 rounded-sm bg-surface border border-outline flex items-center justify-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="#9CAF80" stroke-width="1.75" stroke-linejoin="round"></path>
+              <circle cx="12" cy="12" r="2.25" stroke="#F3F2EA" stroke-width="1.75"></circle>
+            </svg>
+          </div>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">ResearchForge</span>
+        </div>
+
+        <!-- New Research Action -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary font-label text-label-lg rounded border border-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg">New Research</span>
+        </button>
+
+        <!-- 3-Page Navigation -->
+        <nav aria-label="Primary" class="flex flex-col gap-gutter-xs">
+          <a href="#home" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface/40 border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="home" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#research-chat" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface/40 border border-transparent font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="message-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Research Chat</span>
+          </a>
+          <a href="#settings" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-sm bg-surface text-primary border border-outline font-label text-label-lg">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">System diagnostics</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0 bg-surface">
+      <header class="h-14 border-b border-outline px-gutter-lg flex items-center justify-between">
+        <h1 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Settings</h1>
+      </header>
+
+      <main class="flex-1 w-full max-w-2xl mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- System Connections Section -->
+        <section class="bg-surface-container-high border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">System Connections</h2>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs bg-secondary text-on-secondary font-label text-label-md rounded-sm border border-secondary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span data-design-text-token="label-md">Check Connections</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col divide-y divide-outline">
+            <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <i data-lucide="server" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">FastAPI Backend</span>
+              </div>
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-primary text-primary font-label text-label-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <span>Connected</span>
+              </span>
+            </div>
+
+            <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <i data-lucide="cpu" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Redis</span>
+              </div>
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-primary text-primary font-label text-label-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <span>Connected</span>
+              </span>
+            </div>
+
+            <div class="py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <i data-lucide="database" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">PostgreSQL</span>
+              </div>
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface border border-primary text-primary font-label text-label-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+                <span>Connected</span>
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Application Details -->
+        <section class="bg-surface-container-high border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface pb-gutter-sm border-b border-outline">Application Details</h2>
+          <dl class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Backend API URL</dt>
+              <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">http://localhost:8000/api/v1</dd>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Application Name</dt>
+              <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">ResearchForge</dd>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <dt data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Version</dt>
+              <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">v1.0.0</dd>
+            </div>
+          </dl>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

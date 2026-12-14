@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — ResearchForge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-green': '#9CAF80',
+        'moss-green': '#628764',
+        'forest-green': '#2B5748',
+        'deep-charcoal': '#263338',
+        'warm-off-white': '#F3F2EA',
+        'muted-text': '#C1C9B9',
+        'subtle-border': '#46564F',
+        'primary': '#9CAF80',
+        'on-primary': '#263338',
+        'secondary': '#628764',
+        'on-secondary': '#151414',
+        'surface': '#263338',
+        'on-surface': '#F3F2EA',
+        'on-surface-variant': '#C1C9B9',
+        'surface-container': '#2B5748',
+        'on-surface-container': '#F3F2EA',
+        'surface-container-high': '#324147',
+        'on-surface-container-high': '#F3F2EA',
+        'outline': '#46564F',
+        'outline-variant': '#628764',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '10px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Minimal Top Navigation -->
+    <header class="h-16 px-gutter-xl flex items-center justify-between border-b border-outline">
+      <a href="#home" class="flex items-center gap-gutter-sm">
+        <div class="w-7 h-7 rounded-sm bg-surface-container border border-outline flex items-center justify-center shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="#9CAF80" stroke-width="1.75" stroke-linejoin="round"></path>
+            <circle cx="12" cy="12" r="2.25" stroke="#F3F2EA" stroke-width="1.75"></circle>
+          </svg>
+        </div>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">ResearchForge</span>
+      </a>
+
+      <nav aria-label="Utility" class="flex items-center gap-gutter-sm">
+        <a href="#research-chat" class="px-gutter-md py-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Research Chat</span>
+        </a>
+        <a href="#settings" aria-label="Settings" class="inline-flex items-center justify-center p-gutter-sm rounded-sm bg-surface-container-high border border-outline text-on-surface-variant hover:text-on-surface hover:border-outline-variant transition-colors duration-state-change">
+          <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Centered Editorial Research Entry -->
+    <main class="flex-1 flex flex-col items-center justify-center px-gutter-lg py-section">
+      <div class="w-full max-w-2xl flex flex-col gap-gutter-xl">
+        <!-- Heading & Subtitle -->
+        <div class="flex flex-col gap-gutter-sm text-center">
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+            Research, made simpler.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+            An intelligent workspace for exploring ideas and discovering insights.
+          </p>
+        </div>
+
+        <!-- Primary Research Input Box -->
+        <form class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <label for="home-research-input" class="sr-only">What would you like to research today?</label>
+          <textarea id="home-research-input" rows="4" placeholder="What would you like to research today?" class="w-full bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded px-gutter-md py-gutter-md font-body text-body-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none"></textarea>
+          <div class="flex items-center justify-end">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-primary text-on-primary font-label text-label-lg rounded border border-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Start Research</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Understated Example Prompts -->
+        <section aria-label="Example research prompts" class="flex flex-col gap-gutter-sm">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Example prompts</p>
+          <div class="flex flex-col gap-gutter-xs">
+            <button type="button" class="text-left px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline hover:border-outline-variant text-on-surface-variant hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span data-design-text-token="body-md">Compare post-quantum TLS 1.3 migration strategies for enterprise reverse proxies</span>
+            </button>
+            <button type="button" class="text-left px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline hover:border-outline-variant text-on-surface-variant hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span data-design-text-token="body-md">Evaluate retrieval-augmented generation defenses against indirect prompt injection</span>
+            </button>
+            <button type="button" class="text-left px-gutter-md py-gutter-sm rounded bg-surface-container-high border border-outline hover:border-outline-variant text-on-surface-variant hover:text-on-surface font-body text-body-md transition-colors duration-state-change">
+              <span data-design-text-token="body-md">Summarize eBPF runtime security overhead in Linux kernel 6.x</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
