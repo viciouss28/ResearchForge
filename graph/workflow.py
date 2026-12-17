@@ -14,9 +14,9 @@ from agents.orchestrator import orchestrator_agent
 from security.report_validator import validator_agent
 
 
-# --------------------------------------------------
+
 # 1. Initialize research
-# --------------------------------------------------
+
 
 def initialize_research(state: ResearchState):
 
@@ -60,9 +60,9 @@ def initialize_research(state: ResearchState):
     }
 
 
-# --------------------------------------------------
+
 # 2. Route after Planner
-# --------------------------------------------------
+
 
 def route_after_planning(state: ResearchState):
 
@@ -74,9 +74,9 @@ def route_after_planning(state: ResearchState):
     return "end"
 
 
-# --------------------------------------------------
+
 # 3. Route after Search
-# --------------------------------------------------
+
 
 def route_after_search(state: ResearchState):
 
@@ -86,9 +86,9 @@ def route_after_search(state: ResearchState):
     return "end"
 
 
-# --------------------------------------------------
+
 # 4. Route after Writer
-# --------------------------------------------------
+
 
 def route_after_writer(state: ResearchState):
 
@@ -112,9 +112,9 @@ def route_after_writer(state: ResearchState):
     return "checks"
 
 
-# --------------------------------------------------
+
 # 5. Start parallel quality checks
-# --------------------------------------------------
+
 
 def start_checks(state: ResearchState):
 
@@ -125,9 +125,9 @@ def start_checks(state: ResearchState):
     return {}
 
 
-# --------------------------------------------------
+
 # 6. Route after Orchestrator
-# --------------------------------------------------
+
 
 def route_after_orchestration(state: ResearchState):
 
@@ -153,9 +153,9 @@ def route_after_orchestration(state: ResearchState):
     return "end"
 
 
-# --------------------------------------------------
+
 # 7. Increment research iteration
-# --------------------------------------------------
+
 
 def increment_iteration(state: ResearchState):
 
@@ -169,9 +169,9 @@ def increment_iteration(state: ResearchState):
     }
 
 
-# --------------------------------------------------
+
 # 8. Finalize research
-# --------------------------------------------------
+
 
 def finalize_research(state: ResearchState):
 
@@ -193,9 +193,9 @@ def finalize_research(state: ResearchState):
     }
 
 
-# --------------------------------------------------
+
 # 9. Build LangGraph
-# --------------------------------------------------
+
 
 builder = StateGraph(ResearchState)
 
@@ -218,9 +218,9 @@ builder.add_node("iteration_counter", increment_iteration)
 builder.add_node("finalize", finalize_research)
 
 
-# --------------------------------------------------
+
 # 10. Define graph connections
-# --------------------------------------------------
+
 
 # START -> Initialize -> Planner
 
@@ -305,9 +305,9 @@ builder.add_edge(
 builder.add_edge("finalize", END)
 
 
-# --------------------------------------------------
+
 # 11. Compile graph
-# --------------------------------------------------
+
 
 research_graph = builder.compile()
 

@@ -28,3 +28,5 @@ test_writer.py
 test_chunking.py
 test_vector_search.py
 check_openai.py
+
+stitch_reference/

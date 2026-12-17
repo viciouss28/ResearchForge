@@ -60,26 +60,34 @@ class ResearchRequest(BaseModel):
 def health_check():
 
     redis_status = "connected"
+    postgres_status = "connected"
+
     try:
         redis_client.ping()
     except Exception:
         logger.exception("Redis health check failed.")
         redis_status = "disconnected"
 
-    postgres_status = "connected"
     try:
         from sqlalchemy import text
-
         from database.postgres import engine
 
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
+
     except Exception:
         logger.exception("PostgreSQL health check failed.")
         postgres_status = "disconnected"
 
+    overall_status = (
+        "online"
+        if redis_status == "connected"
+        and postgres_status == "connected"
+        else "degraded"
+    )
+
     return {
-        "status": "online",
+        "status": overall_status,
         "application": "ResearchForge",
         "version": app.version,
         "connections": {
